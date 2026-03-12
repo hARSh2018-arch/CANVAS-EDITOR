@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Design Canvas Editor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="toolbar" aria-label="Toolbar">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <div class="title">Mini Design Canvas Editor</div>
+          <div class="subtitle">Quick layout builder</div>
+        </div>
+      </div>
+      <div class="tool-actions">
+        <button class="btn" id="add-rect" type="button">Add Rectangle</button>
+        <button class="btn" id="add-text" type="button">Add Text</button>
+        <button class="btn" id="add-image" type="button">Add Image Placeholder</button>
+        <button class="btn ghost" id="duplicate" type="button" disabled>Duplicate</button>
+        <button class="btn ghost" id="delete" type="button" disabled>Delete</button>
+        <button class="btn ghost" id="undo" type="button" disabled>Undo</button>
+        <button class="btn ghost" id="redo" type="button" disabled>Redo</button>
+        <button class="btn ghost" id="export" type="button">Export PNG</button>
+      </div>
+      <div class="toggle">
+        <label class="switch">
+          <input type="checkbox" id="snap-toggle" checked />
+          <span class="slider"></span>
+        </label>
+        <span class="toggle-label">Snap to grid</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="properties" aria-label="Properties Panel">
+        <div class="panel-title">Properties</div>
+        <div class="panel-row">
+          <span>Selected ID</span>
+          <strong id="prop-id">None</strong>
+        </div>
+        <div class="panel-row">
+          <span>Type</span>
+          <strong id="prop-type">-</strong>
+        </div>
+        <div class="panel-row">
+          <span>X</span>
+          <strong id="prop-x">-</strong>
+        </div>
+        <div class="panel-row">
+          <span>Y</span>
+          <strong id="prop-y">-</strong>
+        </div>
+        <div class="panel-row">
+          <span>Width</span>
+          <strong id="prop-w">-</strong>
+        </div>
+        <div class="panel-row">
+          <span>Height</span>
+          <strong id="prop-h">-</strong>
+        </div>
+        <div class="panel-row">
+          <span>Font Size</span>
+          <input id="prop-font" type="number" min="10" max="72" step="1" value="16" disabled />
+        </div>
+        <div class="panel-hint">Select an element to view size and position.</div>
+      </aside>
+
+      <section class="canvas-wrap">
+        <div class="canvas" id="canvas" aria-label="Canvas Workspace"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
